@@ -5,17 +5,6 @@
 
   tasks:
 
-  - name: Create user
-    user:
-      name: kkk
-      state: present
-
-  - name: Give sudo access
-    copy:
-      dest: /etc/sudoers.d/devops
-      content: "devops ALL=(ALL) NOPASSWD: ALL"
-      validate: 'visudo -cf %s'
-
   - name: Install HTTPD
     yum:
       name: httpd
