@@ -1,0 +1,38 @@
+
+- name: Install HTTPD and Deploy Website
+  hosts: webservers
+  become: yes
+
+  tasks:
+
+  - name: Create user
+    user:
+      name: kkk
+      state: present
+
+  - name: Give sudo access
+    copy:
+      dest: /etc/sudoers.d/devops
+      content: "devops ALL=(ALL) NOPASSWD: ALL"
+      validate: 'visudo -cf %s'
+
+  - name: Install HTTPD
+    yum:
+      name: httpd
+      state: present
+
+  - name: Start HTTPD
+    service:
+      name: httpd
+      state: started
+      enabled: yes
+
+  - name: Deploy Index Page
+    copy:
+      dest: /var/www/html/index.html
+      content: |
+        <html>
+        <body>
+        <h1>Website Deployed Through Jenkins + Ansible</h1>
+        </body>
+        </html>
